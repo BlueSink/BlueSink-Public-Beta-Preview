@@ -1,4 +1,4 @@
-# BlueSink website — pinned toolchain (Material for MkDocs, same family as the Nik docs site).
+# BlueSink website — the pinned toolchain: Material for MkDocs and its plugins.
 # Exact versions: the ones the site is built and verified with. Bump deliberately.
 mkdocs==1.6.1
 mkdocs-material==9.8.2

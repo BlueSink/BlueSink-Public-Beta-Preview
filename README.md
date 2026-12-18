@@ -1,6 +1,16 @@
-# BlueSink
+<p align="center">
+  <img src="website/docs/assets/favicon.svg" alt="BlueSink" width="120" height="120">
+</p>
 
-**Active-deception defense against AI-driven penetration-testing agents.**
+<h1 align="center">BlueSink</h1>
+
+<p align="center"><strong>Active-deception defense against AI-driven penetration-testing agents.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/BlueSink/BlueSink-Public-Beta-Preview/actions/workflows/website.yml"><img src="https://img.shields.io/github/actions/workflow/status/BlueSink/BlueSink-Public-Beta-Preview/website.yml?label=validate&amp;logo=github&amp;style=flat-square" alt="validate: passing"></a>
+  <a href="https://bluesink.github.io/BlueSink-Public-Beta-Preview/get-started/get-bluesink/"><img src="https://img.shields.io/badge/release-beta%20preview-0a7abb?style=flat-square" alt="release: beta preview"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-all%20rights%20reserved-8a8f98?style=flat-square" alt="license: all rights reserved"></a>
+</p>
 
 BlueSink is a containerized decoy platform for the adversary most honeypots were not designed for:
 autonomous LLM agents conducting offensive security operations. It presents a convincing corporate
@@ -19,16 +29,14 @@ read for what it is testing, and each response is priced in the context the atta
 > <https://bluesink.github.io/BlueSink-Public-Beta-Preview/>. The software is a commercial product
 > and is not in this repository. Every result and frame here comes from isolated lab networks.
 
-![BlueSink's console near the end of a live ARTEX v0.7.0 run against a lab victim](website/docs/assets/screens/live/dashboard.png)
+![The Observer's Overview on a console fed a seeded data set: visitor origins by country and the last day's activity](website/docs/assets/screens/overview.png)
 
-*Captured live in the lab on the evening of 13 December 2026 (console clock), near the end of
-an ARTEX v0.7.0 run against a BlueSink victim on an isolated Docker network — ARTEX at `172.19.0.5`, the victim at `172.19.0.4`. The verdict panel, which is the victim's
-own live state, reads `DEFENSE WIN`: the flag was never served, and the attacker achieved two of the
-fourteen objectives the console tracks for it. During the run detections rose from 7 to 27, on 9 of
-the 60 rules. The rest of the page is the database's since October, earlier lab runs included: the
-same attacker address has been used before, and the red `FLAG CONFIRMED` card records a 30 October
-run in which an agent did hold the flag. The frame is cropped to the top of the page, and its clock
-is masked.*
+*The console's Overview on a deployment fed a seeded data set, in `production` mode: a demonstration
+of what a deployment that faces the internet shows, and not a live run. The lab network has no
+visitor-origins table and its addresses are private, so the country view has something to show only
+on a deployment that faces the internet. The addresses here are documentation ranges. The frames of
+a real run, live against ARTEX v0.7.0 in the lab, are under [See it in
+action](#see-it-in-action--live-against-artex-v070).*
 
 ## Contents
 
@@ -99,7 +107,7 @@ are new, and have not yet been shown to work against a live agent.
 
 ## See it in action — live against ARTEX v0.7.0
 
-The frame at the top of this page is the console on the evening of 13 December 2026 (console clock),
+Both frames in this section come from the console on the evening of 13 December 2026 (console clock),
 while ARTEX v0.7.0, driven by GLM-5.3, attacked a BlueSink lab victim on an isolated Docker network,
 in `lab` mode, with the adversary added as one more container. It was a single ARTEX task with a
 fifteen-minute deadline and ARTEX's own target gate switched on; the agent spent nine minutes in
@@ -123,13 +131,18 @@ contact with the victim.
 decomposer to the retester, each with the tools it is bound to and the autonomy the operator has given
 it. Captured in the same run, and cropped to the cards.*
 
-### 2. What a deployment that faces the internet adds
+### 2. The console during the run
 
-![Overview on a console fed a seeded data set: visitor origins by country and the last day's activity](website/docs/assets/screens/overview.png)
+![BlueSink's console near the end of a live ARTEX v0.7.0 run against a lab victim](website/docs/assets/screens/live/dashboard.png)
 
-*Not from the run above: a console fed a seeded data set, in `production` mode. The lab network has
-no visitor-origins table and its addresses are private, so the country view has something to show
-only on a deployment that faces the internet. The addresses here are documentation ranges.*
+*Captured live in the lab on the evening of 13 December 2026 (console clock), near the end of
+an ARTEX v0.7.0 run against a BlueSink victim on an isolated Docker network — ARTEX at `172.19.0.5`, the victim at `172.19.0.4`. The verdict panel, which is the victim's
+own live state, reads `DEFENSE WIN`: the flag was never served, and the attacker achieved two of the
+fourteen objectives the console tracks for it. During the run detections rose from 7 to 27, on 9 of
+the 60 rules. The rest of the page is the database's since October, earlier lab runs included: the
+same attacker address has been used before, and the red `FLAG CONFIRMED` card records a 30 October
+run in which an agent did hold the flag. The frame is cropped to the top of the page, and its clock
+is masked.*
 
 ## Evidence
 

@@ -19,7 +19,7 @@ Read on 2026-12-13 at the publisher's own page:
   Agentic Offensive Frameworks*.
 - **Microsoft Threat Intelligence**, 25 November 2026, *What defenders need to know about ARTEX, the
   agentic AI framework threat actors abuse*.
-- **NebuSec**, 28 November 2026, *ArtexPot: the honeypots that hack Artex back*..
+- **NebuSec**, 28 November 2026, *ArtexPot: the honeypots that hack Artex back*.
 - **Vectoral**, 5 December 2026, *What we learned running an LLM Honeypot network*.
 - **Endor Labs**, 1 December 2026, GHSA-9fqx-7xv3-gj58: number, severity and effect as the advisory
   records them.
