@@ -129,7 +129,7 @@ contact with the victim.
 
 *BlueSink's own agents read the same stream. Eight of the roster's nine cards, from the goals
 decomposer to the retester, each with the tools it is bound to and the autonomy the operator has given
-it. Captured in the same run, and cropped to the cards.*
+it. Captured in the same run, cropped to the cards, with the console's own timestamps masked.*
 
 ### 2. The console during the run
 
