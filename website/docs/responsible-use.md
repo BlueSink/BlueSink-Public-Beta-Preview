@@ -51,6 +51,10 @@ content.
 Every engagement narrative on this site comes from closed-lab experiments: isolated Docker
 networks, synthetic assets, planted flags, attacker instances the operators control. No
 third-party systems are touched; every "production secret" in the lures is fabricated.
+
+The frames under [On the internet](guide/on-the-internet.md) are the one exception to where a
+frame comes from: they are BlueSink's own deployment on a public IP address, and record only
+what unsolicited visitors sent it. Nothing is sent to a visitor that has not asked for one.
 The losses are counted with the wins — see [the evidence](https://github.com/BlueSink/BlueSink-Public-Beta-Preview#evidence).
 
 ## License

@@ -150,6 +150,10 @@ indicators are hash-only by construction, and every envelope is HMAC-signed.
   <figcaption>Traffic search &amp; request viewer — shareable URL filters, arrival-order headers and highlighted hunt evidence. The frame is cropped; ports and the clock are masked.</figcaption>
 </figure>
 
+Hunts, Waves and the request ledger have a counterpart from a real deployment: what one
+Production deployment on a public IP address recorded in its first day, unseeded, is under
+[On the internet](guide/on-the-internet.md).
+
 ## Proven in live-fire
 
 Ten instrumented runs against a real agent stack (planner + parallel workers, GLM-5.3):

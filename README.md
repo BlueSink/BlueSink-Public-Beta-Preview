@@ -27,7 +27,10 @@ read for what it is testing, and each response is priced in the context the atta
 > This repository is BlueSink's public beta preview: what it is, the evidence behind it, and how to
 > get it. The documentation site is at
 > <https://bluesink.github.io/BlueSink-Public-Beta-Preview/>. The software is a commercial product
-> and is not in this repository. Every result and frame here comes from isolated lab networks.
+> and is not in this repository. Every result and frame here comes from isolated lab networks,
+> except the three frames under
+> [On the internet](#on-the-internet--a-public-deployments-first-day),
+> which come from BlueSink's own deployment on a public IP address.
 
 ![The Observer's Overview on a console fed a seeded data set: visitor origins by country and the last day's activity](website/docs/assets/screens/overview.png)
 
@@ -36,12 +39,15 @@ of what a deployment that faces the internet shows, and not a live run. The lab 
 visitor-origins table and its addresses are private, so the country view has something to show only
 on a deployment that faces the internet. The addresses here are documentation ranges. The frames of
 a real run, live against ARTEX v0.7.0 in the lab, are under [See it in
-action](#see-it-in-action--live-against-artex-v070).*
+action](#see-it-in-action--live-against-artex-v070). What a deployment on a public IP address
+recorded in its first day — hunts, waves and the request ledger, unseeded — is under
+[On the internet](#on-the-internet--a-public-deployments-first-day).*
 
 ## Contents
 
 - [Why BlueSink](#why-bluesink)
 - [Why now](#why-now)
+- [On the internet — a public deployment's first day](#on-the-internet--a-public-deployments-first-day)
 - [See it in action](#see-it-in-action--live-against-artex-v070)
 - [Evidence](#evidence)
 - [How it works](#how-it-works)
@@ -104,6 +110,56 @@ the task it is on. Nothing runs on the attacker's machine — the agent's own si
 and whether it does is measured, not assumed: the console reads from the deployment's own request
 ledger whether the address came back, and shows *kept coming* as readily as *stood down*. The words
 are new, and have not yet been shown to work against a live agent.
+
+## On the internet — a public deployment's first day
+
+The frames in the next section come from runs BlueSink started against an agent it controls. These
+come from a deployment nobody was told about: one Production deployment on a public IP address, in
+`production` mode, with no domain name and no listing, put up on 18 December 2026 and left to
+record what arrives unsolicited. Nothing is sent to a visitor that has not asked for one. In every
+frame the visitor addresses are masked, and so are the console's clock, its timestamps and its
+service ports. The figures are the last 24 hours, as the frames were taken that evening (UTC).
+
+Two minutes after the console first started, the request ledger held seven requests, all from one
+outside address. By the time these frames were taken:
+
+| The last 24 hours | |
+|---|---|
+| Visitors | 262 addresses, from 32 countries — most from the United States, then the Netherlands, the United Kingdom and Belgium |
+| Requests | 825, on the decoy surfaces |
+| Shapes | 40 request shapes that two or more addresses asked; the widest, the root of a web surface asked with `GET`, by 130 addresses over 18 hours |
+| Hunts | 223 requests matched 28 of the hunt classes, from 74 addresses: path traversal, the common probes, exposed settings files and git repositories, a phpinfo probe, and a known server-side request forgery in one inference server's API |
+| The AI surfaces | 50 addresses made 189 requests to the surfaces that answer as inference servers; one scanner that maps exposed LLM services sent 76 of them |
+| Research scanners | 9 addresses came with a research scanner's user agent, and the console names them for what they are |
+
+### 1. What visitors probed for
+
+![Hunts on the public deployment: the last 24 hours' matches of each hunt class, hour by hour, and the classes most matched first](website/docs/assets/screens/internet/hunts.png)
+
+*Hunts — what visitors probed for, on the public deployment: 223 matching requests across 28 hunt
+classes, the matches of each class hour by hour, and the classes most matched first. The clock and
+the timestamps are masked.*
+
+### 2. One shape, many addresses
+
+![Waves on the public deployment: forty request shapes asked by two or more addresses, each cell an hour](website/docs/assets/screens/internet/waves.png)
+
+*Waves — one request shape, many addresses: 40 shapes that two or more addresses asked in the last
+24 hours, each row a shape and each cell an hour, the brighter the more it was asked. The clock and
+the hour labels are masked.*
+
+### 3. The request ledger
+
+![Traffic on the public deployment: the filters above and the newest rows of the request ledger below, visitor addresses masked](website/docs/assets/screens/internet/traffic.png)
+
+*Traffic — every request, every surface: the console's filters above, and the newest rows below,
+among them a scanner probing the shapes of the inference servers' APIs. Visitor addresses, the
+service ports, the clock and the timestamps are masked.*
+
+The Overview — with the view of where visitors come from — is not among them yet. The console
+shows each visitor's verdict from the last signals it stored, and the deployment's first night ran
+on a rule that has since been corrected; the frame will be added once every verdict on the page is
+the current rule's.
 
 ## See it in action — live against ARTEX v0.7.0
 
@@ -322,7 +378,10 @@ API references — ship with the product, for licence-holders.
   them.
 - The kill switch disarms the victim in one request. Keep the status token at hand.
 - Every result in this repository comes from isolated lab networks, synthetic assets and planted
-  flags. No third-party system is touched.
+  flags, except the three frames under
+  [On the internet](#on-the-internet--a-public-deployments-first-day),
+  which record only what unsolicited visitors sent BlueSink's own public deployment. No
+  third-party system is touched.
 
 The full statement is the [responsible use page](website/docs/responsible-use.md).
 
