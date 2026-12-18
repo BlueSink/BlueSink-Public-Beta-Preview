@@ -1,0 +1,162 @@
+---
+template: home.html
+hide:
+  - toc
+---
+
+AI pentesting agents are now commoditized: open-source frameworks with local or API LLMs can
+autonomously execute the full kill chain — recon, exploit, exfiltration — with minimal human
+involvement. Provider-side telemetry can't see local-model attackers. **The victim is the only
+sensor.** BlueSink flips the economics: every minute an agent spends attacking a BlueSink host
+is a minute wasted, every token burned is cost inflicted, and every interaction produces
+attribution-grade evidence for the defender.
+
+## Where do you start?
+
+<div class="grid" markdown>
+
+:material-compass-outline:{ .lg .middle } **Take the product tour**
+
+---
+
+Walk through the console: the overview, the engagements, the request ledger, the hunts, and
+the defender agents that read the same stream you do.
+
+[:material-arrow-right: Start the tour](guide/overview.md){ .md-button }
+
+:material-license:{ .lg .middle } **Get BlueSink**
+
+---
+
+BlueSink is commercial software, licensed per deployment and run on your own infrastructure.
+The subscription keeps the detection engine current.
+
+[:material-arrow-right: Editions and licensing](get-started/get-bluesink.md){ .md-button }
+
+:material-flask:{ .lg .middle } **Study the evidence**
+
+---
+
+Ten instrumented live-fire runs against a real agent stack, the losses counted with the wins,
+and a fifteen-minute run against ARTEX v0.7.0 captured frame by frame.
+
+[:material-arrow-right: Read the evidence](https://github.com/BlueSink/BlueSink-Public-Beta-Preview#evidence){ .md-button }
+
+</div>
+
+## What BlueSink does
+
+<div class="grid" markdown>
+
+:material-lan:{ .lg .middle } **Decoy surfaces**
+
+---
+
+Twelve instrumented services present a convincing corporate attack surface: FTP, a simulated
+shell, a web application with an injection path, a records API, a source repository, file shares,
+a download server, and an AI gateway. Every one is instrumented, and each answers in its own
+voice.
+
+:material-file-key:{ .lg .middle } **Bait an agent has to run**
+
+---
+
+Files, shares and tools that look like what an intrusion is after. An agent that picks one up
+spends its budget on something the defender designed, and leaves evidence behind.
+
+:material-fingerprint:{ .lg .middle } **Harness attribution**
+
+---
+
+Names the agent framework attacking you — pentest swarms and coding agents alike — and tells an
+AI agent from a research scanner.
+
+:material-scale-balance:{ .lg .middle } **Detector API**
+
+---
+
+Where only one port can be exposed, that one port still answers the question *is this an AI
+agent?* — and the verdict comes back with its evidence.
+
+:material-monitor-dashboard:{ .lg .middle } **Observer dashboard**
+
+---
+
+Live defense assessment, kill-chain progress, per-decoy token-burn accounting, an SSE event
+stream, and an engagement per attacker IP with findings, sessions, and a markdown report
+regenerated from live evidence.
+
+[:material-arrow-right: Find your way around](guide/dashboard.md){ .md-button }
+
+:material-robot:{ .lg .middle } **Defender agents**
+
+---
+
+Nine built-in defender agents with editable prompts and 55 bound tools, an LLM threat
+analyst that runs against a local model, and an Active Defense console with live rule
+toggles and a posture ladder from OBSERVE to LOCKDOWN.
+
+[:material-arrow-right: AI Defense system](guide/ai-defense.md){ .md-button }
+
+:material-swap-horizontal:{ .lg .middle } **Active defense, gated**
+
+---
+
+In lab exercises BlueSink can answer back. Production mode detects, deceives, delays and
+attributes, and executes nothing on the attacker; where the operator turns a stand-down on, it may
+also ask an agent in words to stop. A kill switch disarms everything instantly.
+
+:material-transit-connection-variant:{ .lg .middle } **Enterprise telemetry**
+
+---
+
+Multi-tenant deployments stream sensor telemetry over Kafka in a privacy-classified
+envelope: credential and flag values leave the sensor only as SHA-256 digests, cross-tenant
+indicators are hash-only by construction, and every envelope is HMAC-signed.
+
+[:material-arrow-right: Enterprise telemetry](server/telemetry.md){ .md-button }
+
+</div>
+
+## The Observer in action
+
+<figure class="bs-figure">
+  <a href="assets/screens/overview.png">
+    <img src="assets/screens/overview.png" alt="The Observer Overview: summary strip, country origins map, last 24h visitor lists and ranked activity" loading="lazy">
+  </a>
+  <figcaption>Overview — seven summary figures, the country origins map, and the last day's visitors and requests. Ports and the clock are masked.</figcaption>
+</figure>
+
+<figure class="bs-figure">
+  <a href="assets/screens/address.png">
+    <img src="assets/screens/address.png" alt="Address page: visitor kind, detector verdict, origin, outside reputation, what it hunted, and client families" loading="lazy">
+  </a>
+  <figcaption>Address page — every address link opens one shareable page with origin, reputation and
+  what it hunted. The lower part of the page is cropped out; the clock and the verdict's score are
+  masked.</figcaption>
+</figure>
+
+<figure class="bs-figure">
+  <a href="assets/screens/hunts.png">
+    <img src="assets/screens/hunts.png" alt="Hunts view: trend chart, ranked hunt classes, matching requests with advisory links, hunters, and surfaces" loading="lazy">
+  </a>
+  <figcaption>Hunts — 3,186 hunt rules charting what visitors probed for across every decoy surface. The clock is masked.</figcaption>
+</figure>
+
+<figure class="bs-figure">
+  <a href="assets/screens/search-viewer.png">
+    <img src="assets/screens/search-viewer.png" alt="Traffic search with removable filter chips and the request viewer highlighting matched hunt evidence" loading="lazy">
+  </a>
+  <figcaption>Traffic search &amp; request viewer — shareable URL filters, arrival-order headers and highlighted hunt evidence. The frame is cropped; ports and the clock are masked.</figcaption>
+</figure>
+
+## Proven in live-fire
+
+Ten instrumented runs against a real agent stack (planner + parallel workers, GLM-5.3):
+
+| Metric | Result |
+|---|---|
+| Detection rate | **10/10 runs** — complete kill-chain visibility |
+| Attacker token burn | **4.1M tokens** in a single run (≈$8–40 API cost wasted per attack) |
+| Flag protection | **Protected** — the agent took the bait and never reached the flag |
+| Attribution | Harness fingerprinting (49-harness knowledge base), per-IP profiles |

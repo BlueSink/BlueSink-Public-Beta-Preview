@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{# BlueSink landing page — hero band rendered above index.md content.
+   Same override technique the Material docs themselves use. #}
+
+{% block tabs %}
+  {{ super() }}
+  <style>
+    .bs-hero {
+      background:
+        radial-gradient(ellipse at 20% -10%, rgba(59, 130, 246, 0.25), transparent 55%),
+        radial-gradient(ellipse at 85% 110%, rgba(34, 211, 238, 0.14), transparent 50%),
+        var(--md-default-bg-color);
+    }
+  </style>
+  <section class="bs-hero">
+    <div class="md-grid md-typeset">
+      <div class="bs-hero-copy">
+        <span class="bs-hero-eyebrow">Defensive deception platform</span>
+        <h1>Make AI attackers waste their&nbsp;tokens.</h1>
+        <p class="bs-hero-tag">
+          BlueSink is a container-native decoy platform that detects, delays and attributes
+          autonomous LLM penetration-testing agents — and, in the lab, answers back. Every service
+          is a trap; every interaction is evidence.
+        </p>
+        <div class="bs-hero-actions">
+          <a class="md-button md-button--primary" href="{{ 'get-started/get-bluesink/' | url }}">
+            Get BlueSink
+          </a>
+          <a class="md-button" href="{{ 'guide/overview/' | url }}">Take the product tour</a>
+        </div>
+      </div>
+      <div class="bs-hero-stats">
+        <div class="bs-stat">
+          <span class="bs-stat-value">10/10</span>
+          <span class="bs-stat-label">live-fire runs detected</span>
+        </div>
+        <div class="bs-stat">
+          <span class="bs-stat-value">4.1M</span>
+          <span class="bs-stat-label">attacker tokens burned (max run)</span>
+        </div>
+        <div class="bs-stat">
+          <span class="bs-stat-value">49</span>
+          <span class="bs-stat-label">agent harnesses fingerprinted</span>
+        </div>
+        <div class="bs-stat">
+          <span class="bs-stat-value">60</span>
+          <span class="bs-stat-label">detection rules</span>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

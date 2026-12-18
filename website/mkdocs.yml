@@ -1,0 +1,114 @@
+# BlueSink documentation site — Material for MkDocs
+# Build:  pip install -r requirements.txt && mkdocs serve
+# Config paths are relative to this file's directory (website/).
+
+site_name: BlueSink
+site_description: >-
+  Active-deception defense against AI-driven penetration-testing agents.
+  Detect, delay, attribute, and counter-exploit autonomous LLM attackers.
+site_url: https://bluesink.github.io/BlueSink-Public-Beta-Preview/
+repo_url: https://github.com/BlueSink/BlueSink-Public-Beta-Preview
+repo_name: BlueSink/BlueSink-Public-Beta-Preview
+edit_uri: edit/main/website/docs/
+
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  custom_dir: .overrides
+  language: en
+  # Dark-first fits a defense/security product (same scheme family as Nik)
+  palette:
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  favicon: assets/favicon.svg
+  logo: assets/favicon.svg
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+
+extra_css:
+  - assets/bluesink.css
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - glightbox
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Get started:
+      - Get BlueSink: get-started/get-bluesink.md
+  - Product tour:
+      - Overview: guide/overview.md
+      - Find your way around: guide/dashboard.md
+      - Events, kill chain & verdicts: guide/events.md
+      - The address page: guide/address.md
+      - The request ledger: guide/request-ledger.md
+      - Hunts and Waves: guide/hunts-and-waves.md
+      - AI Defense system: guide/ai-defense.md
+      - Enterprise telemetry: server/telemetry.md
+  - Reference:
+      - Architecture: reference/architecture.md
+  - Responsible use: responsible-use.md
+
+copyright: >-
+  © 2026 BlueSink. All rights reserved. The BlueSink software is a commercial product.

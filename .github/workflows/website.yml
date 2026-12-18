@@ -1,0 +1,57 @@
+name: website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: website/requirements.txt
+
+      - name: Install toolchain
+        run: pip install -r website/requirements.txt
+
+      - name: Build (strict — zero warnings gate)
+        run: mkdocs build --strict --config-file website/mkdocs.yml
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/site
+
+  # Publishing needs GitHub Pages. Until it is switched on, deploy-pages answers
+  # 404; the build above still runs on
+  # every docs push as the strict-build gate; deploy is skipped, not failed,
+  # until Pages is available — then set the repository variable
+  # PAGES_DEPLOY=true (Settings -> Secrets and variables -> Actions ->
+  # Variables) and every push publishes again. A manual run always deploys.
+  deploy:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || vars.PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

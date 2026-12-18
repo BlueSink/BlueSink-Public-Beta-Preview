@@ -1,0 +1,104 @@
+/* BlueSink brand styling over Material for MkDocs.
+   Brand: blue #3b82f6 / cyan #22d3ee (carried over from the earlier prototype). */
+
+/* System-font fallback so offline/local builds still render sanely if the
+   webfonts ever fail to load. */
+:root {
+  --bs-blue: #3b82f6;
+  --bs-blue-light: #60a5fa;
+ --bs-cyan: #22d3ee;
+  --md-text-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+}
+
+/* ---------- Landing hero ---------- */
+
+.bs-hero {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.bs-hero .md-grid {
+  padding: 3rem 0 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 4rem;
+  align-items: center;
+}
+
+.bs-hero-copy {
+  flex: 1 1 34rem;
+  max-width: 44rem;
+}
+
+.bs-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bs-cyan);
+  margin-bottom: 0.8rem;
+}
+
+.bs-hero h1 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.12;
+  background: linear-gradient(100deg, var(--bs-blue-light), var(--bs-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bs-hero-tag {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  opacity: 0.86;
+  margin: 0 0 1.5rem;
+}
+
+.bs-hero-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.bs-hero-stats {
+  flex: 0 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(9.5rem, 1fr));
+  gap: 0.9rem;
+}
+
+.bs-stat {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.55rem;
+  padding: 0.9rem 1rem;
+  background: color-mix(in srgb, var(--md-default-bg-color) 88%, var(--bs-blue) 12%);
+}
+
+.bs-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--bs-blue-light);
+}
+
+.bs-stat-label {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.75;
+  margin-top: 0.3rem;
+}
+
+/* Screenshot figure captions */
+.bs-figure figcaption {
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-top: 0.45rem;
+  text-align: center;
+}

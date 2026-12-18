@@ -1,0 +1,7 @@
+# the built site and local tooling
+website/site/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

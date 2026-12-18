@@ -1,0 +1,36 @@
+name: Join the waitlist
+description: Ask for a trial or a quote. Trials are not open yet; an issue here puts you on the list. Rather write? bluesinkhoney@proton.me.
+title: "[Waitlist] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trials are not open yet. An issue here puts you on the waitlist for a trial or a quote,
+        and no licence is sent until they open. Issues in this repository are public: post nothing
+        you would rather keep private. If you would rather write, bluesinkhoney@proton.me reaches
+        the same people.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which edition would you try?
+      options:
+        - Production
+        - Lab
+        - Detector
+    validations:
+      required: true
+  - type: textarea
+    id: pointed-at
+    attributes:
+      label: What would you point it at?
+      description: The kind of traffic, or the agent stack, you want to measure.
+    validations:
+      required: false
+  - type: textarea
+    id: reach
+    attributes:
+      label: How can we reach you?
+      description: An address you check, if you would rather not wait for a comment on this issue.
+        This issue is public — post only an address you are happy to publish.
+    validations:
+      required: false
