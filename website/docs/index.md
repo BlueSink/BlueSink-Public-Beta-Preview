@@ -121,6 +121,15 @@ indicators are hash-only by construction, and every envelope is HMAC-signed.
 ## The Observer in action
 
 <figure class="bs-figure">
+  <a href="assets/screens/internet/overview.png">
+    <img src="assets/screens/internet/overview.png" alt="The console's Overview on the public deployment: visitors, requests, hunts, the AI surfaces, AI-agent verdicts, cost inflicted, and where visitors are from" loading="lazy">
+  </a>
+  <figcaption>The Overview on a real deployment — BlueSink's own, on a public IP address, unseeded, taken on
+  19 December 2026 (UTC). Visitor addresses, the service ports and the times of day are masked. The
+  frames below it are the same console on a seeded data set, in a lab.</figcaption>
+</figure>
+
+<figure class="bs-figure">
   <a href="assets/screens/overview.png">
     <img src="assets/screens/overview.png" alt="The Observer Overview: summary strip, country origins map, last 24h visitor lists and ranked activity" loading="lazy">
   </a>
@@ -150,8 +159,8 @@ indicators are hash-only by construction, and every envelope is HMAC-signed.
   <figcaption>Traffic search &amp; request viewer — shareable URL filters, arrival-order headers and highlighted hunt evidence. The frame is cropped; ports and the clock are masked.</figcaption>
 </figure>
 
-Hunts, Waves and the request ledger have a counterpart from a real deployment: what one
-Production deployment on a public IP address recorded in its first day, unseeded, is under
+Each view above has a counterpart from a real deployment: what one Production deployment on a
+public IP address recorded in its first day, and the morning after, unseeded, is under
 [On the internet](guide/on-the-internet.md).
 
 ## Proven in live-fire

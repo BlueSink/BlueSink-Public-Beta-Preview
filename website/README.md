@@ -16,11 +16,13 @@ licence-holders, and are not in this repository.
   design rationale, no narratives of what tripped an attacker.
 - Nothing about the machine the product is developed on: no local paths, local servers, model
   server commands or hardware.
-- A frame shows none of that either: no rule, signal or score, no bait, no port, no name the
-  product goes by inside. Capture a view that holds none, or crop the frame or mask the passage —
-  and say so in the caption. Every frame is admitted by its digest, in the product's own test.
-- Every screenshot is the lab console during a real run or a console fed a seeded data set, and
-  the caption says which. Addresses are documentation ranges or private lab ranges.
+- A frame shows none of that either: no rule, signal or score, no name of a bait file or share (a
+  decoy surface's own name is a service's name, and may be shown), no port, no name the product
+  goes by inside. Capture a view that holds none, or crop the frame or mask the passage — and say
+  so in the caption. Every frame is admitted by its digest, in the product's own test.
+- Every screenshot is the lab console during a real run, a console fed a seeded data set, or —
+  under *On the internet* — BlueSink's own deployment on a public IP address, and the caption says
+  which. Addresses are documentation ranges, private lab ranges, or masked.
 
 ## Work on the site locally
 
