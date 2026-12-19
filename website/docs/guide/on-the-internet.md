@@ -13,7 +13,7 @@ Two minutes after the console first started, the request ledger held seven reque
 outside address. The hunts and waves frames were taken that evening (UTC); the rest the next day —
 the Overview and an address in the day's first hours, the attackers list and the request ledger
 later. Nine hours lie between the Overview and the ledger, and a burst of requests came in them:
-two hours in the late morning in which about twenty addresses asked one surface nearly fourteen
+fourteen minutes in the late morning in which two addresses asked one surface nearly fourteen
 thousand times, so the ledger's totals stand far above the Overview's. Each frame carries the
 console's own header, whose counters are live and differ from one frame to the next.
 
