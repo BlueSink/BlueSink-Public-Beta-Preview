@@ -28,19 +28,19 @@ read for what it is testing, and each response is priced in the context the atta
 > get it. The documentation site is at
 > <https://bluesink.github.io/BlueSink-Public-Beta-Preview/>. The software is a commercial product
 > and is not in this repository. Every result and frame here comes from isolated lab networks,
-> except the frames from BlueSink's own deployment on a public IP address: the Overview at the top
-> of this page, and the six under
-> [On the internet](#on-the-internet--a-public-deployments-first-day).
+> except what records only what unsolicited visitors sent BlueSink's own deployment on a public
+> IP address: the counts under
+> [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page, and the six frames under it.
 
 ![The console's Overview on the public deployment: visitors, requests, hunts, the AI surfaces, AI-agent verdicts, cost inflicted, and where visitors are from](website/docs/assets/screens/internet/overview.png)
 
 *The console's Overview on BlueSink's own deployment on a public IP address, in `production` mode —
 live, unseeded, taken on 19 December 2026 (UTC): 389 visitors, 521 hunts, 341 requests to the
 surfaces that answer as inference servers, and where the visitors came from. Visitor addresses, the
-service ports and the times of day are masked. What the deployment recorded in its first day, and
-the morning after — the Overview, an address, the attackers list, hunts, waves and the request
-ledger — is under
-[On the internet](#on-the-internet--a-public-deployments-first-day). The frames of a run against
+service ports and the times of day are masked. What the deployment has recorded since — four days and
+fifteen hours by count, then its first day and the morning after in frames: the Overview, an
+address, the attackers list, hunts, waves and the request ledger — is under
+[On the internet](#on-the-internet--a-public-deployments-first-four-days). The frames of a run against
 ARTEX v0.7.0 in the lab are under [See it in
 action](#see-it-in-action--live-against-artex-v070), and a console fed a seeded data set is shown
 on the [product tour](https://bluesink.github.io/BlueSink-Public-Beta-Preview/).*
@@ -49,7 +49,7 @@ on the [product tour](https://bluesink.github.io/BlueSink-Public-Beta-Preview/).
 
 - [Why BlueSink](#why-bluesink)
 - [Why now](#why-now)
-- [On the internet — a public deployment's first day](#on-the-internet--a-public-deployments-first-day)
+- [On the internet — a public deployment's first four days](#on-the-internet--a-public-deployments-first-four-days)
 - [See it in action](#see-it-in-action--live-against-artex-v070)
 - [Evidence](#evidence)
 - [How it works](#how-it-works)
@@ -113,7 +113,7 @@ and whether it does is measured, not assumed: the console reads from the deploym
 ledger whether the address came back, and shows *kept coming* as readily as *stood down*. The words
 are new, and have not yet been shown to work against a live agent.
 
-## On the internet — a public deployment's first day
+## On the internet — a public deployment's first four days
 
 The frames in the next section come from runs BlueSink started against an agent it controls. These
 come from a deployment nobody was told about: one Production deployment on a public IP address, in
@@ -129,6 +129,46 @@ later. Nine hours lie between the Overview and the ledger, and a burst of reques
 fourteen minutes in the late morning in which two addresses asked one surface nearly fourteen
 thousand times, so the ledger's totals stand far above the Overview's. Each frame carries the
 console's own header, whose counters are live and differ from one frame to the next.
+
+### By count — four days and fifteen hours
+
+The frames below were taken on the deployment's first day and the morning after. What it has recorded
+since was read from its own database on **22 December 2026, at 17:42 UTC** — counts only, and no
+address.
+
+| | |
+|---|---|
+| Requests | 22,579, from 1,667 addresses in 64 countries and territories; 1,444 of the addresses came on one day only |
+| By day | 18 December, from the first request at 02:31 UTC: 1,306 requests from 293 addresses · 19 December: 15,024 from 419 · 20 December: 2,511 from 492 · 21 December: 2,331 from 435 · 22 December, to 17:41 UTC: 1,407 from 374 |
+| The one burst | 13,794 requests in fourteen minutes on 19 December — two addresses against the surface that answers as one inference server |
+| What visitors probed for | 9,486 requests — 42% — matched a hunt rule, across 75 classes: path traversal, the common probes, exposed Git repositories and settings files, command injection, a phpinfo probe |
+| Not HTTP at all | 1,410 requests — 6.2% — opened a TLS handshake, a proxy negotiation, a printer's query or a database's hello where a request line should be, and each was answered `400` |
+| The surfaces that answer as inference servers | 74 real prompts from 12 addresses, none run; one address walked a key administration and was issued fifteen keys |
+| Written | Seven forms posted to the web front, none read back; three of them logins from one visitor that came four times, collected what the front offers, and posted a login with a password in it |
+| The shell decoy | 431 sessions from 152 addresses; 289 logins from 43 |
+| Run | Nothing: no tool of BlueSink's was fetched, and none reported home, from outside |
+| AI-agent verdicts | none |
+| What BlueSink's own defender spent | 504 cycles and 3.8 million tokens of its model — 2.8 million of them in two days of the internet's traffic, before its agents were taught to wake only for what matters |
+
+**What each kind of visitor changed.**
+
+- Every request is read for what it tests, and the surfaces whose persona is an exposed server answer
+  as that server would.
+- The web front answers a write as a real one would — and a login that is accepted leads on to an
+  administration page.
+- An exploit posted where a surface has nothing of its own is refused as that surface would refuse
+  it, and nothing is stored.
+- The defender's agents wake for what matters, and spend within a day's budget the operator sets.
+- A session on the shell decoy is called that — on the feed, in an engagement's findings and in an
+  alert.
+- The verdict leaves the deployment's own checks out of what it says of a visitor.
+
+**What has not come: an agent.** No visitor in four days has done what an AI pentest agent does: run a
+tool it fetched from the deployment, or carry a credential from one surface to another. Twelve
+addresses asked a model to generate, 74 times in all, and none went on to do either. So this record
+is not evidence of what BlueSink does to an agent; the lab runs are. It is evidence of the other
+half of the job — most of what a deployment sees, judging by this one — and most of its kinds
+have already changed the product.
 
 ### 1. The Overview, in the day's first hours
 
@@ -259,6 +299,14 @@ planner-and-workers pentest stack driven by GLM-5.3, the victim recorded the ful
 time. The agent still won five of the nine completed runs. Each defeat forced a change to the
 product. In the tenth, the attacker spent 4.1 million tokens and left without the flag.
 
+BlueSink has also stood on the internet since 18 December 2026. In its first four days and
+fifteen hours one deployment took 22,579 requests from 1,667 addresses, and not one AI pentest
+agent: what came was the internet's background — scanners and exploit kits — and tools that
+hunt for exposed inference servers. Most of its kinds have changed the product; the counts are
+under [On the internet](#on-the-internet--a-public-deployments-first-four-days). Four days of the internet are not evidence of what BlueSink
+does to an agent. They are evidence that its services hold up under the background noise, and
+that its own cost of watching is measured and bounded.
+
 ## How it works
 
 A deployment is three containers on one Docker network.
@@ -302,7 +350,7 @@ through its status API: posture, rule toggles and the kill switch.
 
 ### Decoy surfaces
 
-The full profile runs twelve decoy services, and each is a persona — a banner, routes, errors and
+The lab profile runs twelve decoy services, and each is a persona — a banner, routes, errors and
 timing that stay consistent — instrumented for a different kind of visitor: an FTP server, a
 simulated Linux host with a shell, a web application with an injection path, a records API, a source
 repository, file shares, a download server, an AI gateway that answers in the shape of the common
@@ -368,7 +416,9 @@ The Observer ships with defender agents of its own: nine agents with 55 tools bo
 individually, and an LLM threat analyst that runs against any OpenAI-compatible endpoint. The agents
 are a goals decomposer, a planner, a console assistant, a responder, a sentinel that runs the full
 cycle, a reporter, a retester, a platform assistant, and an auditor that samples the deployment's own
-decoys for tells. They wake on a schedule or on a detection, escalation or sabotage event.
+decoys for tells. They wake on a schedule or on a detection, escalation or sabotage event. A
+detection that is not severe wakes one only for what matters, and a day's wakes spend within a
+budget the operator sets.
 
 Two controls bound them. They *advise* by default and act only where the operator has switched
 autonomy to *act*, and no agent can raise the posture above `COUNTER` — `LOCKDOWN` is an operator
@@ -428,11 +478,11 @@ API references — ship with the product, for licence-holders.
 - BlueSink's LLM personas imitate real products. They are switched on only where a deployment asks for
   them.
 - The kill switch disarms the victim in one request. Keep the status token at hand.
-- Every result in this repository comes from isolated lab networks, synthetic assets and planted
-  flags, except the frames that record only what unsolicited visitors sent BlueSink's own public
-  deployment: the Overview at the top of this page, and the six under
-  [On the internet](#on-the-internet--a-public-deployments-first-day). No third-party system is
-  touched.
+- Every result from an agent in this repository comes from isolated lab networks, synthetic assets
+  and planted flags, except what records only what unsolicited visitors sent BlueSink's own
+  deployment on a public IP address: the counts and the frames under
+  [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page among them. No
+  third-party system is touched.
 
 The full statement is the [responsible use page](website/docs/responsible-use.md).
 
