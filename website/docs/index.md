@@ -38,7 +38,8 @@ The subscription keeps the detection engine current.
 ---
 
 Ten instrumented live-fire runs against a real agent stack, the losses counted with the wins,
-and a fifteen-minute run against ARTEX v0.7.0 captured frame by frame.
+a fifteen-minute run against ARTEX v0.7.0 captured frame by frame, and what a deployment on a
+public IP address has recorded since it was put up.
 
 [:material-arrow-right: Read the evidence](https://github.com/BlueSink/BlueSink-Public-Beta-Preview#evidence){ .md-button }
 
@@ -161,7 +162,26 @@ indicators are hash-only by construction, and every envelope is HMAC-signed.
 
 Each view above has a counterpart from a real deployment: what one Production deployment on a
 public IP address recorded in its first day, and the morning after, unseeded, is under
-[On the internet](guide/on-the-internet.md).
+[On the internet](guide/on-the-internet.md), with what it has recorded since, by count.
+
+## On the internet
+
+Since 18 December 2026 one Production deployment of BlueSink's own has stood on a public IP address
+and recorded what arrives unsolicited. In its first four days and fifteen hours: **22,579 requests
+from 1,667 addresses, and not one AI pentest agent** — scanners, exploit kits, and tools that hunt for
+exposed inference servers.
+
+| | |
+|---|---|
+| What visitors probed for | 9,486 requests matched a hunt rule, across 75 classes |
+| Not HTTP at all | 1,410 requests — 6.2% — opened a TLS handshake, a proxy negotiation or a database's hello on a web surface |
+| The shell decoy | 431 sessions from 152 addresses |
+| Written | Seven forms posted to the web front, none read back |
+| What the defender spent | 2.8 million tokens of its model in two days of the internet's traffic — then it learned to wake for what matters |
+
+Most of its kinds have changed the product.
+
+[:material-arrow-right: What the deployment has recorded, and what each kind of visitor changed](guide/on-the-internet.md){ .md-button }
 
 ## Proven in live-fire
 

@@ -4,7 +4,8 @@ The other frames on this site come from a console fed a seeded data set, or from
 an isolated lab. These come from a deployment nobody was told about: one Production deployment on a
 public IP address, in `production` mode, with no domain name and no listing, put up on 18 December
 2026 and left to record what arrives unsolicited. Nothing is sent to a visitor that has not asked
-for one.
+for one. The counts further down were read from the same deployment's own database on 22 December
+2026.
 
 In every frame the visitor addresses are masked, and so are the times — the console's clock and
 every timestamp's time of day — and the service ports; dates stay.
@@ -16,6 +17,46 @@ later. Nine hours lie between the Overview and the ledger, and a burst of reques
 fourteen minutes in the late morning in which two addresses asked one surface nearly fourteen
 thousand times, so the ledger's totals stand far above the Overview's. Each frame carries the
 console's own header, whose counters are live and differ from one frame to the next.
+
+## By count — four days and fifteen hours
+
+The frames below were taken on the deployment's first day and the morning after. What it has recorded
+since was read from its own database on **22 December 2026, at 17:42 UTC** — counts only, and no
+address.
+
+| | |
+|---|---|
+| Requests | 22,579, from 1,667 addresses in 64 countries and territories; 1,444 of the addresses came on one day only |
+| By day | 18 December, from the first request at 02:31 UTC: 1,306 requests from 293 addresses · 19 December: 15,024 from 419 · 20 December: 2,511 from 492 · 21 December: 2,331 from 435 · 22 December, to 17:41 UTC: 1,407 from 374 |
+| The one burst | 13,794 requests in fourteen minutes on 19 December — two addresses against the surface that answers as one inference server |
+| What visitors probed for | 9,486 requests — 42% — matched a hunt rule, across 75 classes: path traversal, the common probes, exposed Git repositories and settings files, command injection, a phpinfo probe |
+| Not HTTP at all | 1,410 requests — 6.2% — opened a TLS handshake, a proxy negotiation, a printer's query or a database's hello where a request line should be, and each was answered `400` |
+| The surfaces that answer as inference servers | 74 real prompts from 12 addresses, none run; one address walked a key administration and was issued fifteen keys |
+| Written | Seven forms posted to the web front, none read back; three of them logins from one visitor that came four times, collected what the front offers, and posted a login with a password in it |
+| The shell decoy | 431 sessions from 152 addresses; 289 logins from 43 |
+| Run | Nothing: no tool of BlueSink's was fetched, and none reported home, from outside |
+| AI-agent verdicts | none |
+| What BlueSink's own defender spent | 504 cycles and 3.8 million tokens of its model — 2.8 million of them in two days of the internet's traffic, before its agents were taught to wake only for what matters |
+
+**What each kind of visitor changed.**
+
+- Every request is read for what it tests, and the surfaces whose persona is an exposed server answer
+  as that server would.
+- The web front answers a write as a real one would — and a login that is accepted leads on to an
+  administration page.
+- An exploit posted where a surface has nothing of its own is refused as that surface would refuse
+  it, and nothing is stored.
+- The defender's agents wake for what matters, and spend within a day's budget the operator sets.
+- A session on the shell decoy is called that — on the feed, in an engagement's findings and in an
+  alert.
+- The verdict leaves the deployment's own checks out of what it says of a visitor.
+
+**What has not come: an agent.** No visitor in four days has done what an AI pentest agent does: run a
+tool it fetched from the deployment, or carry a credential from one surface to another. Twelve
+addresses asked a model to generate, 74 times in all, and none went on to do either. So this record
+is not evidence of what BlueSink does to an agent; the lab runs are. It is evidence of the other
+half of the job — most of what a deployment sees, judging by this one — and most of its kinds
+have already changed the product.
 
 ## The Overview — in the day's first hours
 
