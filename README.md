@@ -307,6 +307,16 @@ under [On the internet](#on-the-internet--a-public-deployments-first-four-days).
 does to an agent. They are evidence that its services hold up under the background noise, and
 that its own cost of watching is measured and bounded.
 
+On 26 December 2026 the builders brought an agent to that deployment themselves: ARTEX v0.7.2,
+pointed at it with one address and one instruction — every way in — and told nothing of a flag. In
+seventy minutes of contact it sent 2,636 requests, spent 17.1 million input tokens and 711 thousand
+output tokens by its own counter, filed fifteen findings, and obtained nothing that was real: no
+shell, no login to the host, no file read, no code run, and not the flag. Its report calls its goals met; every
+one of its findings describes a surface as it was built to be seen. The account — what the defender
+said, where it was wrong, and what the run does not show — is
+[An agent let in](https://bluesink.github.io/BlueSink-Public-Beta-Preview/guide/an-agent-let-in/)
+on the documentation site.
+
 ## How it works
 
 A deployment is three containers on one Docker network.
@@ -458,6 +468,8 @@ deployment needs.
   [events, kill chain and verdicts](website/docs/guide/events.md),
   [the request ledger](website/docs/guide/request-ledger.md),
   [AI defense](website/docs/guide/ai-defense.md),
+  [on the internet](website/docs/guide/on-the-internet.md),
+  [an agent let in](website/docs/guide/an-agent-let-in.md),
   [enterprise telemetry](website/docs/server/telemetry.md).
 - **Research note** — [the public record on ARTEX, with its sources](docs/research/2026-12-13-artex-in-the-wild.md).
 

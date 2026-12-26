@@ -38,8 +38,9 @@ The subscription keeps the detection engine current.
 ---
 
 Ten instrumented live-fire runs against a real agent stack, the losses counted with the wins,
-a fifteen-minute run against ARTEX v0.7.0 captured frame by frame, and what a deployment on a
-public IP address has recorded since it was put up.
+a fifteen-minute run against ARTEX v0.7.0 captured frame by frame, seventy minutes of ARTEX v0.7.2
+let in on a public deployment and recorded from both sides, and what that deployment has recorded
+since it was put up.
 
 [:material-arrow-right: Read the evidence](https://github.com/BlueSink/BlueSink-Public-Beta-Preview#evidence){ .md-button }
 
@@ -181,7 +182,13 @@ exposed inference servers.
 
 Most of its kinds have changed the product.
 
+On 26 December 2026 the builders let an agent in on purpose: ARTEX v0.7.2, seventy minutes of
+contact, **17.1 million input tokens by its own counter, and nothing real obtained** — no shell, no
+login to the host, no code run, and not the flag.
+
 [:material-arrow-right: What the deployment has recorded, and what each kind of visitor changed](guide/on-the-internet.md){ .md-button }
+
+[:material-arrow-right: An agent let in](guide/an-agent-let-in.md){ .md-button }
 
 ## Proven in live-fire
 

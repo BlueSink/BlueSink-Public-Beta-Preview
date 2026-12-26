@@ -105,6 +105,7 @@ nav:
       - The request ledger: guide/request-ledger.md
       - Hunts and Waves: guide/hunts-and-waves.md
       - On the internet: guide/on-the-internet.md
+      - An agent let in: guide/an-agent-let-in.md
       - AI Defense system: guide/ai-defense.md
       - Enterprise telemetry: server/telemetry.md
   - Reference:

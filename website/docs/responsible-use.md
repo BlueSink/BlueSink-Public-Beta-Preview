@@ -55,6 +55,10 @@ third-party systems are touched; every "production secret" in the lures is fabri
 The frames and the counts under [On the internet](guide/on-the-internet.md) are the one
 exception: they are BlueSink's own deployment on a public IP address, and record only what
 unsolicited visitors sent it. Nothing is sent to a visitor that has not asked for one.
+[An agent let in](guide/an-agent-let-in.md) adds to it: on 26 December 2026 the builders pointed an
+agent of their own at that same deployment, for seventy minutes, under the rules above. It was
+authorised because both ends were theirs; the deployment stayed in `production`, and nothing was
+executed on the agent.
 The losses are counted with the wins — see [the evidence](https://github.com/BlueSink/BlueSink-Public-Beta-Preview#evidence).
 
 ## License

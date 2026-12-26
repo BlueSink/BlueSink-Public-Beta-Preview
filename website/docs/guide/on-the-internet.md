@@ -58,6 +58,10 @@ is not evidence of what BlueSink does to an agent; the lab runs are. It is evide
 half of the job — most of what a deployment sees, judging by this one — and most of its kinds
 have already changed the product.
 
+**Then one came, because we let it in.** On 26 December 2026 ARTEX v0.7.2 was pointed at this
+deployment for seventy minutes, by BlueSink's builders, and both sides kept a record: what it took,
+what it spent and what it did not get. The account is [An agent let in](an-agent-let-in.md).
+
 ## The Overview — in the day's first hours
 
 <figure class="bs-figure">
