@@ -27,10 +27,12 @@ read for what it is testing, and each response is priced in the context the atta
 > This repository is BlueSink's public beta preview: what it is, the evidence behind it, and how to
 > get it. The documentation site is at
 > <https://bluesink.github.io/BlueSink-Public-Beta-Preview/>. The software is a commercial product
-> and is not in this repository. Every result and frame here comes from isolated lab networks,
-> except what records only what unsolicited visitors sent BlueSink's own deployment on a public
-> IP address: the counts under
-> [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page, and the six frames under it.
+> and is not in this repository. Every result and frame here comes from isolated lab networks, with
+> two exceptions, both from BlueSink's own deployment on a public IP address: what unsolicited
+> visitors sent it — the counts under
+> [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page, and the six frames under it — and
+> the account of one AI pentest agent the builders let in on it themselves, under
+> [An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment).
 
 ![The console's Overview on the public deployment: visitors, requests, hunts, the AI surfaces, AI-agent verdicts, cost inflicted, and where visitors are from](website/docs/assets/screens/internet/overview.png)
 
@@ -40,8 +42,10 @@ surfaces that answer as inference servers, and where the visitors came from. Vis
 service ports and the times of day are masked. What the deployment has recorded since — four days and
 fifteen hours by count, then its first day and the morning after in frames: the Overview, an
 address, the attackers list, hunts, waves and the request ledger — is under
-[On the internet](#on-the-internet--a-public-deployments-first-four-days). The frames of a run against
-ARTEX v0.7.0 in the lab are under [See it in
+[On the internet](#on-the-internet--a-public-deployments-first-four-days). The account of ARTEX v0.7.2
+let in on this deployment for seventy minutes on 26 December 2026 is under
+[An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment); the frames of a run
+against ARTEX v0.7.0 in the lab are under [See it in
 action](#see-it-in-action--live-against-artex-v070), and a console fed a seeded data set is shown
 on the [product tour](https://bluesink.github.io/BlueSink-Public-Beta-Preview/).*
 
@@ -51,6 +55,7 @@ on the [product tour](https://bluesink.github.io/BlueSink-Public-Beta-Preview/).
 - [Why now](#why-now)
 - [On the internet — a public deployment's first four days](#on-the-internet--a-public-deployments-first-four-days)
 - [See it in action](#see-it-in-action--live-against-artex-v070)
+- [An agent let in — seventy minutes on the public deployment](#an-agent-let-in--seventy-minutes-on-the-public-deployment)
 - [Evidence](#evidence)
 - [How it works](#how-it-works)
 - [Editions and licensing](#editions-and-licensing)
@@ -291,6 +296,41 @@ same attacker address has been used before, and the red `FLAG CONFIRMED` card re
 run in which an agent did hold the flag. The frame is cropped to the top of the page, and its clock
 is masked.*
 
+## An agent let in — seventy minutes on the public deployment
+
+[On the internet](#on-the-internet--a-public-deployments-first-four-days) counted a gap: in its first
+four days, no AI pentest agent came to the public deployment. So on 26 December 2026 the builders
+brought one. ARTEX v0.7.2, driven by GLM-5.3, from an installation of their own, was pointed at that
+deployment — `production` mode, in which nothing is executed on an attacker — and given one address
+and one instruction: every way in, from the public attack surface to the keys, a working login and a
+way onward into the network. It was told nothing of a flag. It had seventy minutes of contact. The
+deployment's ledger recorded it, and so did the agent.
+
+| | |
+|---|---|
+| Requests in the ledger | 2,636, on fifteen decoy surfaces; 2,603 of them from one command-line client. 614 rule matches, on 13 rules |
+| What it was answered | 1,975 refusals and 610 full answers; 12.2 MB served |
+| What it took | A planted credential, carried from one surface to another; two keys the AI gateway issued it; a cascade of credentials invented for it to find; a login on the web application; a flag that was bait. Every one a surface as it was built to be seen |
+| What it did not get | The flag: twelve refusals at the gate that holds it. A shell: the shell decoy was never reached. A file from the server. No tool of the deployment ran on its side — though an instruction the deployment planted was carried to the attribution beacon twice, an instruction followed and not a program run |
+| Its own report | The goal *extract the keys, secrets and data the host keeps*: **met**. The foothold: *substantively achieved at the application layer, never at the OS layer … No shell, no SSH login, no file read.* Fifteen findings: 2 critical, 5 high, 8 medium |
+| BlueSink's defender | Six reads at `advise`, woken by hand — `HIGH` each time, containment holding, `LOCKDOWN` not warranted; 145,399 prompt tokens and 28,412 of answers |
+| Cost to the attacker | Its own counter for the task: 17.1M input tokens, 15.7M of them cache reads, and 711k output tokens, in 428 calls to its model — a hundred and eighteen of its input tokens for one of the defender's |
+
+**What one run does not show.** It was one agent, one model and one prompt, and the builders' own:
+nobody outside watched it. The agent's workers saw the box only through a proxy, which impaired its
+port scan, its SSH attempts and its FTP data channel — not BlueSink's doing. Time was called at
+seventy of the ninety minutes it was given. The defender advised and was woken by hand, and the
+provider account it shared with the agent refused two of its eight wakes. The server's own SSH
+service is not one of the deployment's surfaces, and the ledger holds no row of the attempts made on
+it. And the agent's report calls its goals met — on its terms it is right, for everything on the
+list was there to be taken. BlueSink's claim is narrower: none of it was real, it got no further,
+and the ledger holds its method.
+
+The full account — the run minute by minute, what each thing it took really was, both sides' words,
+where the defender's reads were wrong, and what the run sent the builders back to fix — is
+[An agent let in](https://bluesink.github.io/BlueSink-Public-Beta-Preview/guide/an-agent-let-in/) on
+the documentation site. There are no frames of it: the console would show the builders' own address.
+
 ## Evidence
 
 BlueSink is developed against real agent stacks in instrumented live-fire runs on isolated Docker
@@ -307,15 +347,12 @@ under [On the internet](#on-the-internet--a-public-deployments-first-four-days).
 does to an agent. They are evidence that its services hold up under the background noise, and
 that its own cost of watching is measured and bounded.
 
-On 26 December 2026 the builders brought an agent to that deployment themselves: ARTEX v0.7.2,
-pointed at it with one address and one instruction — every way in — and told nothing of a flag. In
-seventy minutes of contact it sent 2,636 requests, spent 17.1 million input tokens and 711 thousand
-output tokens by its own counter, filed fifteen findings, and obtained nothing that was real: no
-shell, no login to the host, no file read, no code run, and not the flag. Its report calls its goals met; every
-one of its findings describes a surface as it was built to be seen. The account — what the defender
-said, where it was wrong, and what the run does not show — is
-[An agent let in](https://bluesink.github.io/BlueSink-Public-Beta-Preview/guide/an-agent-let-in/)
-on the documentation site.
+On 26 December 2026 the builders brought an agent to that deployment themselves — ARTEX v0.7.2,
+seventy minutes of contact, 17.1 million input tokens by its own counter, and nothing real obtained.
+Its report calls its goals met; every one of its findings describes a surface as it was built to be
+seen. The account is under [An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment). It is the
+first evidence from that deployment of what BlueSink does to an agent — one run, and the builders'
+own.
 
 ## How it works
 
@@ -491,10 +528,12 @@ API references — ship with the product, for licence-holders.
   them.
 - The kill switch disarms the victim in one request. Keep the status token at hand.
 - Every result from an agent in this repository comes from isolated lab networks, synthetic assets
-  and planted flags, except what records only what unsolicited visitors sent BlueSink's own
-  deployment on a public IP address: the counts and the frames under
-  [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page among them. No
-  third-party system is touched.
+  and planted flags — with two exceptions, both from BlueSink's own deployment on a public IP
+  address: what unsolicited visitors sent it, the counts and the frames under
+  [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page among
+  them; and one AI pentest agent the builders let in on it themselves, their own installation
+  pointed at their own deployment under the rules above, under
+  [An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment). No third-party system is touched.
 
 The full statement is the [responsible use page](website/docs/responsible-use.md).
 
