@@ -24,7 +24,9 @@ and an auditor. Each has:
   An event trigger fires **immediately**, bounded only by the global Advise/Act autonomy.
 
 The **battle picture** in every prompt is a live snapshot of the deployment: its posture, its
-busiest engagements and the last quarter of an hour of its events.
+busiest engagements and the last quarter of an hour of its events. Each engagement in it carries
+the rules its own address tripped over the past day, the most-hit first — and the deployment's
+hot rules say that their hits are every visitor's, never one engagement's own.
 
 ## Defender tools
 
@@ -32,6 +34,17 @@ busiest engagements and the last quarter of an hour of its events.
 per agent and enforced at execution: tools that read the situation, controls over the
 defense engine, and the records the agents write. Usage is per cycle (at most three a turn),
 audited live, and counted.
+
+The tools answer for the engagement they are asked about. The one that reads how far an
+engagement has got takes an address and answers for that engagement — asked for none, for the
+engagements the picture shows and no others; asked for an address it does not know, it says so.
+A lookup that is given no value names the argument it wants, and a result that carries an error
+is told to the model as no answer at all.
+
+A tool's description is one text, wherever it is read — told to the model and shown on the page
+alike. What you save on the page is what the model is told from then on, and a new version's
+wording reaches a description you have not edited at the console's next start. Where the two
+differ, the tool's sheet says so, shows what the version ships, and offers it.
 
 ## Defender LLM
 
