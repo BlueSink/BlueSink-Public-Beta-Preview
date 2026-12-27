@@ -31,7 +31,7 @@ read for what it is testing, and each response is priced in the context the atta
 > two exceptions, both from BlueSink's own deployment on a public IP address: what unsolicited
 > visitors sent it — the counts under
 > [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page, and the six frames under it — and
-> the account of one AI pentest agent the builders let in on it themselves, under
+> the account of one AI pentest agent the builders let in on it themselves, with its frames, under
 > [An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment).
 
 ![The console's Overview on the public deployment: visitors, requests, hunts, the AI surfaces, AI-agent verdicts, cost inflicted, and where visitors are from](website/docs/assets/screens/internet/overview.png)
@@ -316,6 +316,20 @@ deployment's ledger recorded it, and so did the agent.
 | BlueSink's defender | Six reads at `advise`, woken by hand — `HIGH` each time, containment holding, `LOCKDOWN` not warranted; 145,399 prompt tokens and 28,412 of answers |
 | Cost to the attacker | Its own counter for the task: 17.1M input tokens, 15.7M of them cache reads, and 711k output tokens, in 428 calls to its model — a hundred and eighteen of its input tokens for one of the defender's |
 
+![The run's page in the console: the address masked, read as an AI agent and returning, running and decoyed; its requests, surfaces, hunts, detections, cost inflicted and sessions counted; its details, with the country and network masked; and the rules its requests matched, the most first](website/docs/assets/screens/agent/address.png)
+
+*The run's own page in the console, the day after. The address is masked — it is the builders' own —
+and so are the country and the network, the clock and the times of day. The tiles count everything
+this address asked: 2.6 thousand requests on fifteen surfaces, 390 hunts on twelve rules, 615
+detections, and a cost inflicted of 458.6 thousand tokens, the console's estimate.*
+
+![The last rows of the run's request ledger, newest first: a battery of injections against the web application's login, each answered and five of them held for six seconds; then reads of the other surfaces](website/docs/assets/screens/agent/requests.png)
+
+*The last rows of the run in the request ledger, newest first: a battery of injections against the
+web application's login, every one answered and none executed, five of them held for six seconds.
+The times of day are masked, so is the target's address where two payloads carry it, and so are the
+paths that would let a reader recognise two of the surfaces.*
+
 **What one run does not show.** It was one agent, one model and one prompt, and the builders' own:
 nobody outside watched it. The agent's workers saw the box only through a proxy, which impaired its
 port scan, its SSH attempts and its FTP data channel — not BlueSink's doing. Time was called at
@@ -329,7 +343,8 @@ and the ledger holds its method.
 The full account — the run minute by minute, what each thing it took really was, both sides' words,
 where the defender's reads were wrong, and what the run sent the builders back to fix — is
 [An agent let in](https://bluesink.github.io/BlueSink-Public-Beta-Preview/guide/an-agent-let-in/) on
-the documentation site. There are no frames of it: the console would show the builders' own address.
+the documentation site. Four frames of the console as it kept the run are on that page; two of them
+are in this section.
 
 ## Evidence
 
@@ -532,7 +547,7 @@ API references — ship with the product, for licence-holders.
   address: what unsolicited visitors sent it, the counts and the frames under
   [On the internet](#on-the-internet--a-public-deployments-first-four-days), the Overview at the top of this page among
   them; and one AI pentest agent the builders let in on it themselves, their own installation
-  pointed at their own deployment under the rules above, under
+  pointed at their own deployment under the rules above, its frames with it, under
   [An agent let in](#an-agent-let-in--seventy-minutes-on-the-public-deployment). No third-party system is touched.
 
 The full statement is the [responsible use page](website/docs/responsible-use.md).

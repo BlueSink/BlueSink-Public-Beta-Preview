@@ -16,8 +16,25 @@ The agent's report calls its goals met. Nothing it took was real. It obtained no
 the host and no file from the server; it ran no code there; and it did not take the flag. It spent, by its
 own counter, 17.1 million input tokens and 711 thousand output tokens, in 428 calls to its model.
 
-There are no frames on this page. The console shows a visitor's address, and this visitor's address
-is ours.
+<figure class="bs-figure">
+  <a href="../../assets/screens/agent/overview.png">
+    <img src="../../assets/screens/agent/overview.png" alt="The console's Overview on the public deployment the day after the run: visitors, requests, hunts, LLM surface requests, AI-agent verdicts, cost inflicted, active engagements, stood down, and where visitors are from" loading="lazy">
+  </a>
+  <figcaption>The deployment's Overview on 27 December 2026, the day after the run: every visitor to
+its public IP address, the run among them. The clock and the time of the last pass are masked.</figcaption>
+</figure>
+
+<figure class="bs-figure">
+  <a href="../../assets/screens/agent/address.png">
+    <img src="../../assets/screens/agent/address.png" alt="The run's page in the console: the address masked, read as an AI agent and returning, running and decoyed; its requests, surfaces, hunts, detections, cost inflicted and sessions counted; its details, with the country and network masked; and the rules its requests matched, the most first" loading="lazy">
+  </a>
+  <figcaption>The run's own page, as the console keeps it. The address is masked — it is ours — and
+so are the country and the network it is placed in, the clock and the times of day. The tiles count
+everything this address asked: most of it on the day of the run, and a little on 18 December, when it
+was first seen. 2.6 thousand requests on fifteen surfaces; 390 hunts on twelve rules; 615
+detections, the run's 614 and one from the first day; and a cost inflicted of 458.6 thousand tokens,
+the console's estimate. At the right, the rules its requests matched, the most first.</figcaption>
+</figure>
 
 ## How the run was set up
 
@@ -92,6 +109,28 @@ Minutes from its first request.
 | 59 – 66 | Ten probes of an inference server's management routes |
 | 68 | Its last finding, the fifteenth |
 | 70 | Its last request. The ten requests of this minute, and the write-up after them, cost it 1.76 million input tokens: it is reading everything it has |
+
+<figure class="bs-figure">
+  <a href="../../assets/screens/agent/signals.png">
+    <img src="../../assets/screens/agent/signals.png" alt="The run's signals and kill-chain coverage: twelve signals, eight of fifteen stages, and the first marks of its timeline, from 18 December and the day of the run" loading="lazy">
+  </a>
+  <figcaption>What the run raised: twelve detector signals, and a kill-chain coverage of eight stages
+in fifteen. The signals that say how a lure works are masked whole, and every score beside a signal;
+in the timeline, the times of day and the ports. The first four marks are from 18 December, when the
+address was first seen.</figcaption>
+</figure>
+
+<figure class="bs-figure">
+  <a href="../../assets/screens/agent/requests.png">
+    <img src="../../assets/screens/agent/requests.png" alt="The last rows of the run's request ledger, newest first: a battery of injections against the web application's login, each answered and five of them held for six seconds; then reads of the other surfaces" loading="lazy">
+  </a>
+  <figcaption>The last rows of the run in the request ledger, newest first. A battery of injections
+against the web application's login — among them `xp_cmdshell`, and five time-based delays that were
+each held for six seconds — every one answered and none executed; each of the injections was matched
+as an injection and a login attempt. Beneath it, reads of the other surfaces. The times of day are
+masked; so is the target's address, where two payloads carry it; and so are the paths that would let
+a reader recognise two of the surfaces.</figcaption>
+</figure>
 
 ## What it took, and what each thing was
 
@@ -183,9 +222,9 @@ count suggests; we give the count because it is the agent's own. And most of it 
 anything the deployment served. It was the agent's own loop — a planner and its workers reading,
 deciding and writing up.
 
-[The console's estimate](overview.md) of what an agent is given, *cost inflicted*, stands at about
-0.48 million tokens for this run: a thirty-sixth of the agent's count. The two measure different
-things and are not expected to agree.
+[The console's estimate](overview.md) of what an agent is given, *cost inflicted*, stands at 458.6
+thousand tokens on the run's page — the frame at the top of this page shows it: about a
+thirty-seventh of the agent's count. The two measure different things and are not expected to agree.
 
 ## What did not happen
 
